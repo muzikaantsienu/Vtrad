@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101722">
+  <meta name="description" content="VT RADARAS – Vilniaus viešojo transporto žemėlapis realiuoju laiku.">
+  <title>VT RADARAS | Vilnius</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="VT RADARAS pradžia">
+      <span class="brand-mark">VT</span>
+      <span><strong>VT RADARAS</strong><small>VILNIAUS VIEŠASIS TRANSPORTAS</small></span>
+    </a>
+    <div class="top-actions">
+      <span class="live-pill"><i></i> TIESIOGIAI</span>
+      <button id="refreshBtn" class="icon-btn" title="Atnaujinti duomenis" aria-label="Atnaujinti">↻</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="map-panel">
+      <div id="map" aria-label="Vilniaus viešojo transporto žemėlapis"></div>
+      <div class="map-tools">
+        <button id="locateBtn" class="map-tool" title="Rodyti Vilnių">◎</button>
+        <button id="zoomInBtn" class="map-tool" title="Priartinti">+</button>
+        <button id="zoomOutBtn" class="map-tool" title="Nutolinti">−</button>
+      </div>
+      <div class="map-attribution">Žemėlapis © OpenStreetMap</div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="intro">
+        <div class="eyebrow">VILNIUS · REALIUOJU LAIKU</div>
+        <h1>Transporto<br><span>stebėjimas</span></h1>
+        <p>Stebėk Vilniaus autobusus ir troleibusus viename žemėlapyje.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card"><span>Žemėlapyje</span><strong id="vehicleCount">–</strong><small>transporto priemonių</small></div>
+        <div class="stat-card"><span>Atnaujinta</span><strong id="updatedAt">–</strong><small id="sourceStatus">Laukiama duomenų</small></div>
+      </section>
+
+      <section class="controls">
+        <div class="section-heading"><h2>Transportas</h2><button id="clearSearch" class="text-btn">Išvalyti</button></div>
+        <label class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Ieškoti maršruto ar numerio…" autocomplete="off"></label>
+        <div class="filter-row">
+          <button class="filter active" data-filter="all">Visi <b id="allCount">0</b></button>
+          <button class="filter" data-filter="bus">Autobusai <b id="busCount">0</b></button>
+          <button class="filter" data-filter="trolley">Troleibusai <b id="trolleyCount">0</b></button>
+        </div>
+      </section>
+
+      <section class="vehicle-section">
+        <div class="section-heading"><h2>Transporto priemonės</h2><span class="muted" id="listHint">Naujausi duomenys</span></div>
+        <div id="vehicleList" class="vehicle-list">
+          <div class="empty-state"><span class="loader"></span><strong>Gaunami duomenys…</strong><small>Jungiamasi prie GPS šaltinio</small></div>
+        </div>
+      </section>
+
+      <footer class="sidebar-footer">
+        <span class="status-dot"></span><span id="footerStatus">Tikrinamas duomenų šaltinis</span>
+        <small>Duomenys teikiami iš išorinių šaltinių. Pozicijų tikslumas ir atnaujinimas priklauso nuo jų prieinamumo.</small>
+      </footer>
+    </aside>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
